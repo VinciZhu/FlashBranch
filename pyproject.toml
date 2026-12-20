@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flash_branch"
+version = "0.1.0"
+description = "Prefix sharing for time series foundation models"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "kernels/THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["flash_branch", "flash_branch.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501", "E731", "E741", "B905"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["flash_branch"]
